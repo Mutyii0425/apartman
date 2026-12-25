@@ -698,35 +698,33 @@
             <h2 data-i18n="contact_title">Írj nekünk e-mailt!</h2>
             <p class="contact-sub" data-i18n="contact_sub">Érdeklődj szabad időpontokról vagy bármilyen kérdéssel kapcsolatban.</p>
 
-            <form action="https://formsubmit.co/hegyvidekiapartman@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="Új üzenet – Balaton Hegyvidéki Apartman" />
-              <input type="hidden" name="_template" value="table" />
-              <input type="text" name="_honey" style="display:none" />
-
+                        <form id="contact-form">
               <div class="form-group">
                 <label for="name" data-i18n="f_name">Neved *</label>
-                <input id="name" type="text" name="Név" required placeholder="Pl. Kovács Anna" />
+                <input id="name" type="text" name="name" required placeholder="Pl. Kovács Anna" />
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="email" data-i18n="f_email">E-mail címed *</label>
-                  <input id="email" type="email" name="Email" required placeholder="pelda@email.hu" />
+                  <input id="email" type="email" name="email" required placeholder="pelda@email.hu" />
                 </div>
 
                 <div class="form-group">
                   <label for="phone" data-i18n="f_phone">Telefonszámod *</label>
-                  <input id="phone" type="tel" name="Telefon" required placeholder="+36 30 123 4567" />
+                  <input id="phone" type="tel" name="phone" required placeholder="+36 30 123 4567" />
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="message" data-i18n="f_msg">Üzenet *</label>
-                <textarea id="message" name="Üzenet" required placeholder="Mikor szeretnétek jönni, hány fővel?"></textarea>
+                <textarea id="message" name="message" required placeholder="Mikor szeretnétek jönni, hány fővel?"></textarea>
               </div>
 
-              <button type="submit" class="btn-primary submit-btn" data-i18n="f_send">Üzenet küldése</button>
+              <button type="submit" id="submit-btn" class="btn-primary submit-btn" data-i18n="f_send">Üzenet küldése</button>
+              <div id="form-status" style="margin-top: 14px; font-weight: 600; font-size: 0.95rem;"></div>
             </form>
+
 
             <div class="direct-info">
               <div>📧 <a href="mailto:hegyvidekiapartman@gmail.com">hegyvidekiapartman@gmail.com</a></div>
@@ -1098,6 +1096,46 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     renderGalleries();
     renderFaq();
+
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('form-status');
+      const msgs = {
+        hu: { sending: 'Küldés...', ok: '✅ Üzenetedet elküldtük! Hamarosan jelentkezünk.', err: '❌ Hiba történt a küldéskor. Kérlek próbáld újra!' },
+        de: { sending: 'Wird gesendet...', ok: '✅ Nachricht gesendet! Wir melden uns bald.', err: '❌ Fehler beim Senden. Bitte erneut versuchen!' },
+        en: { sending: 'Sending...', ok: '✅ Message sent! We will get back to you soon.', err: '❌ Failed to send. Please try again!' }
+      }[currentLang];
+
+      btn.disabled = true;
+      btn.textContent = msgs.sending;
+      status.textContent = '';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            message: document.getElementById('message').value
+          })
+        });
+
+        if (!res.ok) throw new Error();
+        status.style.color = '#15803D';
+        status.textContent = msgs.ok;
+        e.target.reset();
+      } catch {
+        status.style.color = '#DC2626';
+        status.textContent = msgs.err;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = translations[currentLang].f_send;
+      }
+    });
+
   </script>
 </body>
 </html>
