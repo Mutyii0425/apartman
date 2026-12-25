@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balaton Hegyvidéki Apartman – Balatonederics</title>
+  <meta name="description" content="Csend, nyugalom és páratlan panoráma a tanúhegyekre. Balaton Hegyvidéki Apartman, Balatonederics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F5;
+      --surface: #FFFFFF;
+      --text: #292524;
+      --muted: #78716C;
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --accent-soft: #FFEDD5;
+      --border: rgba(41, 37, 36, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAVIGÁCIÓ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover { color: var(--accent); }
+    .nav-link.active-tab {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .lang-switch { display: flex; gap: 6px; }
+
+    .lang-btn {
+      border: none;
+      background: #F5F5F4;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active { background: var(--accent); color: #FFF; }
+
+    /* FÜLEK */
+    .view-hidden { display: none !important; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 80vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 40px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(67, 20, 7, 0.55) 0%, rgba(28, 25, 23, 0.35) 60%, var(--bg) 100%);
+      z-index: 1;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      padding: 48px 36px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      font-weight: 800;
+      color: #FFF;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: #FFF7ED;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #FFF;
+      text-decoration: none;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 15px 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(234, 88, 12, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* KONTÉNER */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    section {
+      scroll-margin-top: 90px;
+      margin-bottom: 72px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section-title.green::before { background: #10B981; }
+
+    /* GALÉRIA */
+    .gallery-group { margin-bottom: 52px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .photo-card {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      background: #E7E5E4;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .photo-card:hover img { transform: scale(1.07); }
+
+    .photo-label {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 32px 18px 16px;
+      background: linear-gradient(to top, rgba(28, 18, 12, 0.85), transparent);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    /* ÁRAK SZEKCIÓ */
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 28px;
+      box-shadow: 0 10px 30px rgba(41, 37, 36, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.highlight {
+      border-color: rgba(234, 88, 12, 0.35);
+      background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+    }
+
+    .price-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .price-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed #E7E5E4;
+    }
+
+    .price-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .price-list strong { color: var(--text); white-space: nowrap; }
+
+    .price-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #FFF7ED;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      color: #9A3412;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* KAPCSOLAT + TÉRKÉP */
+    .contact-card {
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(41, 37, 36, 0.06);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-form-wrap { padding: 48px; }
+    .contact-form-wrap h2 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .contact-sub { color: var(--muted); margin-bottom: 28px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 13px 16px;
+      border: 1.5px solid #E7E5E4;
+      border-radius: 14px;
+      background: #FAFAF9;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFF;
+    }
+
+    textarea { min-height: 115px; resize: vertical; }
+    .submit-btn { width: 100%; border-radius: 14px; margin-top: 6px; }
+
+    .direct-info {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #F5F5F4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .direct-info a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .direct-info a:hover { color: var(--accent); }
+
+    .map-wrap { min-height: 440px; width: 100%; }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* GYIK (FAQ) FÜL */
+    .faq-page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    .faq-header { text-align: center; margin-bottom: 48px; }
+    .faq-header h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px; }
+    .faq-header p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    .faq-card {
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(41, 37, 36, 0.06);
+      padding: 36px;
+    }
+
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+
+    details.faq-item {
+      border: 1px solid #F0ECE6;
+      border-radius: 18px;
+      background: #FFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(234, 88, 12, 0.35);
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.08);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: '+';
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after { content: '−'; }
+
+    .faq-answer {
+      padding: 0 24px 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px 24px 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 18, 16, 0.94);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.65);
+      color: #FFF;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lb-btn {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFF;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lb-btn:hover { background: var(--accent); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    /* MOBIL */
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .prices-grid { grid-template-columns: 1fr; }
+      .contact-card { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 32px 24px; }
+      .nav-hide-mobile { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-card { padding: 32px 20px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .logo { font-size: 0.92rem; }
+      .nav-links { gap: 8px; }
+      .faq-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGÁCIÓ -->
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" onclick="switchTab('home', 'top')">Balaton <span>Hegyvidéki Apartman</span></a>
+
+      <div class="nav-links">
+        <button class="nav-link active-tab" id="tab-home" onclick="switchTab('home', 'top')" data-i18n="nav_home">Főoldal</button>
+        <button class="nav-link nav-hide-mobile" onclick="switchTab('home', 'galeria')" data-i18n="nav_gallery">Galéria</button>
+        <button class="nav-link nav-hide-mobile" onclick="switchTab('home', 'arak')" data-i18n="nav_prices">Árak</button>
+        <button class="nav-link nav-hide-mobile" onclick="switchTab('home', 'kapcsolat')" data-i18n="nav_contact">Kapcsolat</button>
+        <button class="nav-link" id="tab-faq" onclick="switchTab('faq')" data-i18n="nav_faq">GYIK</button>
+      </div>
+
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('hu')">HU</button>
+        <button class="lang-btn" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 1. FÜL: FŐOLDAL ==================== -->
+  <div id="view-home">
+    <!-- HERO -->
+    <header id="top" class="hero">
+      <img src="images/kilatas1.webp" alt="Balatonederics panoráma" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="hero-card">
+        <h1 data-i18n="hero_title">Balaton Hegyvidéki Apartman</h1>
+        <p data-i18n="hero_sub">Csend, nyugalom és páratlan panoráma a tanúhegyekre.</p>
+        <a href="#kapcsolat" class="btn-primary" data-i18n="hero_cta">Üzenet küldése</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- GALÉRIA -->
+      <section id="galeria">
+        <div class="gallery-group">
+          <h2 class="section-title" data-i18n="gal_inside">Az Apartman belülről</h2>
+          <div class="gallery-grid" id="inside-grid"></div>
+        </div>
+
+        <div class="gallery-group">
+          <h2 class="section-title green" data-i18n="gal_outside">Udvar és Kilátás</h2>
+          <div class="gallery-grid" id="outside-grid"></div>
+        </div>
+      </section>
+
+      <!-- ÁRAK -->
+      <section id="arak">
+        <h2 class="section-title" data-i18n="prices_title">Árak és Tudnivalók</h2>
+        <div class="prices-grid">
+          <!-- Szállásdíjak -->
+          <div class="price-card highlight">
+            <div>
+              <span class="price-badge" data-i18n="p_base_badge">Szállásdíj / éj</span>
+              <h3 data-i18n="p_base_title">Apartman árak</h3>
+              <ul class="price-list">
+                <li>
+                  <span data-i18n="p_a1">1 felnőtt</span>
+                  <strong>12 000 Ft / éj</strong>
+                </li>
+                <li>
+                  <span data-i18n="p_a2">2 felnőtt</span>
+                  <strong>18 000 Ft / éj</strong>
+                </li>
+                <li>
+                  <span data-i18n="p_a3">3 felnőtt</span>
+                  <strong>27 500 Ft / éj</strong>
+                </li>
+                <li>
+                  <span data-i18n="p_child">Gyermek (2–14 év)</span>
+                  <strong>6 000 Ft / fő / éj</strong>
+                </li>
+              </ul>
+            </div>
+            <div class="price-note" data-i18n="p_season_note">
+              Július 1. – augusztus 31. között minimum 4 éjszaka foglalható. 1 éjszakás foglalás esetén +20% felár.
+            </div>
+          </div>
+
+          <!-- Felárak & IFA -->
+          <div class="price-card">
+            <div>
+              <span class="price-badge" data-i18n="p_extra_badge">Egyéb költségek</span>
+              <h3 data-i18n="p_extra_title">Extrák és IFA</h3>
+              <ul class="price-list">
+                <li>
+                  <span data-i18n="p_ifa">Idegenforgalmi adó (18+ év)</span>
+                  <strong>500 Ft / fő / éj</strong>
+                </li>
+                <li>
+                  <span data-i18n="p_dog">Kisállat / Kutya</span>
+                  <strong>+2 500 Ft / éj</strong>
+                </li>
+                <li>
+                  <span data-i18n="p_climate">Klíma használat</span>
+                  <strong>+2 000 Ft / éj</strong>
+                </li>
+              </ul>
+            </div>
+            <div class="price-note" data-i18n="p_ifa_note">
+              Az IFA a helyszínen fizetendő 18 év felett. 4 fő felett mindkét apartman szükséges.
+            </div>
+          </div>
+
+          <!-- Fizetési módok -->
+          <div class="price-card">
+            <div>
+              <span class="price-badge" data-i18n="p_pay_badge">Fizetés</span>
+              <h3 data-i18n="p_pay_title">Fizetési lehetőségek</h3>
+              <ul class="price-list">
+                <li><span data-i18n="p_cash">💵 Készpénz</span><strong>✓</strong></li>
+                <li><span data-i18n="p_card">💳 Bankkártya</span><strong>✓</strong></li>
+                <li><span data-i18n="p_szep">💳 SZÉP Kártya</span><strong>✓</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KAPCSOLAT -->
+      <section id="kapcsolat">
+        <div class="contact-card">
+          <div class="contact-form-wrap">
+            <h2 data-i18n="contact_title">Írj nekünk e-mailt!</h2>
+            <p class="contact-sub" data-i18n="contact_sub">Érdeklődj szabad időpontokról vagy bármilyen kérdéssel kapcsolatban.</p>
+
+            <form action="https://formsubmit.co/hegyvidekiapartman@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="Új üzenet – Balaton Hegyvidéki Apartman" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" style="display:none" />
+
+              <div class="form-group">
+                <label for="name" data-i18n="f_name">Neved *</label>
+                <input id="name" type="text" name="Név" required placeholder="Pl. Kovács Anna" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email" data-i18n="f_email">E-mail címed *</label>
+                  <input id="email" type="email" name="Email" required placeholder="pelda@email.hu" />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" data-i18n="f_phone">Telefonszámod *</label>
+                  <input id="phone" type="tel" name="Telefon" required placeholder="+36 30 123 4567" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message" data-i18n="f_msg">Üzenet *</label>
+                <textarea id="message" name="Üzenet" required placeholder="Mikor szeretnétek jönni, hány fővel?"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary submit-btn" data-i18n="f_send">Üzenet küldése</button>
+            </form>
+
+            <div class="direct-info">
+              <div>📧 <a href="mailto:hegyvidekiapartman@gmail.com">hegyvidekiapartman@gmail.com</a></div>
+              <div>📞 <a href="tel:+36303605915">+36 30 360 5915</a></div>
+              <div>📍 <span data-i18n="address">8312 Balatonederics, Sipostorok utca 3.</span></div>
+            </div>
+          </div>
+
+          <div class="map-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=Balaton+Hegyvid%C3%A9ki+Apartman,+8312+Balatonederics,+Sipostorok+utca+3&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 2. FÜL: GYIK (FAQ) ==================== -->
+  <div id="view-faq" class="view-hidden">
+    <main class="faq-page">
+      <div class="faq-header">
+        <h1 data-i18n="faq_title">Gyakori Kérdések</h1>
+        <p data-i18n="faq_sub">Összegyűjtöttük a legfontosabb tudnivalókat, hogy minden simán menjen.</p>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    © <span id="year"></span> Balaton Hegyvidéki Apartman – Balatonederics
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Bezárás">&times;</button>
+    <button class="lb-btn lb-prev" onclick="event.stopPropagation(); changeImg(-1)" aria-label="Előző">&#8249;</button>
+    <img class="lightbox-img" id="lb-img" src="" alt="" onclick="event.stopPropagation(); changeImg(1)" />
+    <button class="lb-btn lb-next" onclick="event.stopPropagation(); changeImg(1)" aria-label="Következő">&#8250;</button>
+    <div class="lightbox-caption" id="lb-caption"></div>
+  </div>
+
+  <script>
+    const translations = {
+      hu: {
+        nav_home: 'Főoldal',
+        nav_gallery: 'Galéria',
+        nav_prices: 'Árak',
+        nav_contact: 'Kapcsolat',
+        nav_faq: 'GYIK',
+        hero_title: 'Balaton Hegyvidéki Apartman',
+        hero_sub: 'Csend, nyugalom és páratlan panoráma a tanúhegyekre.',
+        hero_cta: 'Üzenet küldése',
+        gal_inside: 'Az Apartman belülről',
+        gal_outside: 'Udvar és Kilátás',
+        prices_title: 'Árak és Tudnivalók',
+        p_base_badge: 'Szállásdíj / éj',
+        p_base_title: 'Apartman árak',
+        p_a1: '1 felnőtt',
+        p_a2: '2 felnőtt',
+        p_a3: '3 felnőtt',
+        p_child: 'Gyermek (2–14 év)',
+        p_season_note: 'Július 1. – augusztus 31. között minimum 4 éjszaka foglalható. 1 éjszakás foglalás esetén +20% felár.',
+        p_extra_badge: 'Egyéb költségek',
+        p_extra_title: 'Extrák és IFA',
+        p_ifa: 'Idegenforgalmi adó (18+ év)',
+        p_dog: 'Kisállat / Kutya',
+        p_climate: 'Klíma használat',
+        p_ifa_note: 'Az IFA a helyszínen fizetendő 18 év felett. 4 fő felett mindkét apartman szükséges.',
+        p_pay_badge: 'Fizetés',
+        p_pay_title: 'Fizetési lehetőségek',
+        p_cash: '💵 Készpénz',
+        p_card: '💳 Bankkártya',
+        p_szep: '💳 SZÉP Kártya',
+        contact_title: 'Írj nekünk e-mailt!',
+        contact_sub: 'Érdeklődj szabad időpontokról vagy bármilyen kérdéssel kapcsolatban.',
+        f_name: 'Neved *',
+        f_email: 'E-mail címed *',
+        f_phone: 'Telefonszámod *',
+        f_msg: 'Üzenet *',
+        f_send: 'Üzenet küldése',
+        address: '8312 Balatonederics, Sipostorok utca 3.',
+        faq_title: 'Gyakori Kérdések',
+        faq_sub: 'Összegyűjtöttük a legfontosabb tudnivalókat, hogy minden simán menjen.',
+        faqs: [
+          ['Mikor lehet elfoglalni a szállást (Check-in)?', 'A szállást az érkezés napján 15:00 órától lehet elfoglalni. Ha korábban érkeznétek, kérlek jelezzétek előre telefonon!'],
+          ['Mikor kell elhagyni a szállást (Check-out)?', 'A távozás napján kérjük, délelőtt 9:00 óráig hagyjátok el az apartmant, hogy legyen időnk kitakarítani.'],
+          ['Van törölköző és ágynemű?', 'Igen, természetesen! Minden vendégünk számára biztosítunk friss ágyneműt és törölközőt.'],
+          ['Lehet hozni kutyát?', 'Igen, kutyabarát szálláshely vagyunk! A felár 2500 Ft/éj. Az udvar zárt, így biztonságban szaladgálhatnak.'],
+          ['Van lehetőség bográcsozni?', 'Igen, a kertben kiépített bográcsozó és szalonnasütő hely található. Bográcsot és nyársakat biztosítunk.'],
+          ['Milyen messze van a strand?', 'A balatonedericsi strand autóval kb. 3-4 perc, gyalogosan kb. 20-25 perc séta.'],
+          ['Van légkondi a szobákban?', 'Igen, az apartmanok klímával felszereltek, így a legnagyobb kánikulában is hűvösben pihenhettek.']
+        ],
+        labels: {
+          bedroom: 'Hálószoba franciaággyal',
+          living: 'Nappali sarok TV-vel',
+          kitchen: 'Felszerelt konyhasarok',
+          hall: 'Előtér hűtővel és mikróval',
+          bath: 'Zuhanyzós fürdőszoba',
+          house: 'A ház kívülről',
+          entrance: 'Bejárat és Terasz',
+          view: 'Csodás balatoni panoráma',
+          yard: 'Hatalmas zöld udvar hintával',
+          pavilion: 'Fedett kerti kiülő homokozóval',
+          bbq: 'Bográcsozó és szőlőlugas'
+        }
+      },
+      de: {
+        nav_home: 'Startseite',
+        nav_gallery: 'Galerie',
+        nav_prices: 'Preise',
+        nav_contact: 'Kontakt',
+        nav_faq: 'FAQ',
+        hero_title: 'Balaton Hochland Apartment',
+        hero_sub: 'Ruhe, Frieden und ein unvergleichliches Panorama auf die Zeugenberge.',
+        hero_cta: 'Nachricht senden',
+        gal_inside: 'Das Apartment von innen',
+        gal_outside: 'Hof und Aussicht',
+        prices_title: 'Preise & Informationen',
+        p_base_badge: 'Unterkunft / Nacht',
+        p_base_title: 'Apartment Preise',
+        p_a1: '1 Erwachsener',
+        p_a2: '2 Erwachsene',
+        p_a3: '3 Erwachsene',
+        p_child: 'Kind (2–14 Jahre)',
+        p_season_note: 'Vom 1. Juli bis 31. August gilt ein Mindestaufenthalt von 4 Nächten. Bei 1 Nacht +20% Aufschlag.',
+        p_extra_badge: 'Zusatzkosten',
+        p_extra_title: 'Extras & Kurtaxe',
+        p_ifa: 'Kurtaxe (ab 18 J.)',
+        p_dog: 'Haustier / Hund',
+        p_climate: 'Klimaanlage',
+        p_ifa_note: 'Die Kurtaxe ist vor Ort ab 18 Jahren zu zahlen. Ab 4 Personen sind beide Apartments erforderlich.',
+        p_pay_badge: 'Zahlung',
+        p_pay_title: 'Zahlungsmöglichkeiten',
+        p_cash: '💵 Bargeld',
+        p_card: '💳 Bankkarte',
+        p_szep: '💳 SZÉP Karte',
+        contact_title: 'Schreib uns eine E-Mail!',
+        contact_sub: 'Fragen Sie nach freien Terminen oder weiteren Informationen.',
+        f_name: 'Ihr Name *',
+        f_email: 'Ihre E-Mail *',
+        f_phone: 'Telefonnummer *',
+        f_msg: 'Nachricht *',
+        f_send: 'Nachricht senden',
+        address: '8312 Balatonederics, Sipostorok Straße 3.',
+        faq_title: 'Häufig gestellte Fragen',
+        faq_sub: 'Wir haben die wichtigsten Informationen gesammelt, damit alles reibungslos verläuft.',
+        faqs: [
+          ['Wann kann man einchecken (Check-in)?', 'Das Apartment kann am Anreisetag ab 15:00 Uhr bezogen werden. Bei früherer Anreise bitte telefonisch Bescheid geben!'],
+          ['Wann muss man auschecken (Check-out)?', 'Am Abreisetag bitten wir Sie, das Apartment bis 9:00 Uhr zu verlassen, damit wir reinigen können.'],
+          ['Gibt es Handtücher und Bettwäsche?', 'Ja, natürlich! Wir stellen allen Gästen frische Bettwäsche und Handtücher zur Verfügung.'],
+          ['Darf man einen Hund mitbringen?', 'Ja, wir sind eine hundefreundliche Unterkunft! Der Aufpreis beträgt 2500 Ft/Nacht. Der Hof ist geschlossen.'],
+          ['Gibt es eine Möglichkeit zum Grillen?', 'Ja, im Garten gibt es einen ausgebauten Grill- und Feuerplatz. Kessel und Spieße stellen wir bereit.'],
+          ['Wie weit ist der Strand?', 'Der Strand von Balatonederics ist ca. 3-4 Minuten mit dem Auto oder 20-25 Minuten zu Fuß entfernt.'],
+          ['Gibt es eine Klimaanlage in den Zimmern?', 'Ja, die Apartments sind klimatisiert, sodass Sie sich auch bei größter Hitze im Kühlen entspannen können.']
+        ],
+        labels: {
+          bedroom: 'Schlafzimmer mit Doppelbett',
+          living: 'Wohnzimmerecke mit TV',
+          kitchen: 'Ausgestattete Küchenzeile',
+          hall: 'Vorraum mit Kühlschrank und Mikrowelle',
+          bath: 'Badezimmer mit Dusche',
+          house: 'Das Haus von außen',
+          entrance: 'Eingang und Terrasse',
+          view: 'Wunderschönes Balaton-Panorama',
+          yard: 'Riesiger grüner Hof mit Schaukel',
+          pavilion: 'Überdachter Sitzplatz mit Sandkasten',
+          bbq: 'Grillplatz und Weinlaube'
+        }
+      },
+      en: {
+        nav_home: 'Home',
+        nav_gallery: 'Gallery',
+        nav_prices: 'Prices',
+        nav_contact: 'Contact',
+        nav_faq: 'FAQ',
+        hero_title: 'Balaton Highland Apartment',
+        hero_sub: 'Silence, peace and unparalleled panorama of the witness hills.',
+        hero_cta: 'Send a Message',
+        gal_inside: 'Apartment Interior',
+        gal_outside: 'Yard and View',
+        prices_title: 'Prices & Info',
+        p_base_badge: 'Accommodation / night',
+        p_base_title: 'Apartment Prices',
+        p_a1: '1 adult',
+        p_a2: '2 adults',
+        p_a3: '3 adults',
+        p_child: 'Child (2–14 yrs)',
+        p_season_note: 'Minimum 4 nights required between July 1 and August 31. +20% surcharge for 1-night stays.',
+        p_extra_badge: 'Extras',
+        p_extra_title: 'Extras & Tourist Tax',
+        p_ifa: 'Tourist tax (18+)',
+        p_dog: 'Pet / Dog',
+        p_climate: 'Air Conditioning',
+        p_ifa_note: 'Tourist tax is payable on site for guests 18+. Both apartments are required for 4+ guests.',
+        p_pay_badge: 'Payment',
+        p_pay_title: 'Payment Methods',
+        p_cash: '💵 Cash',
+        p_card: '💳 Credit / Debit Card',
+        p_szep: '💳 SZÉP Card',
+        contact_title: 'Send us an Email!',
+        contact_sub: 'Ask about available dates or anything else you need.',
+        f_name: 'Your Name *',
+        f_email: 'Your Email *',
+        f_phone: 'Phone Number *',
+        f_msg: 'Message *',
+        f_send: 'Send Message',
+        address: '8312 Balatonederics, Sipostorok street 3.',
+        faq_title: 'Frequently Asked Questions',
+        faq_sub: 'We collected the most important information to ensure everything runs smoothly.',
+        faqs: [
+          ['When can we check in?', 'You can check in from 3:00 PM on the day of arrival. Please let us know in advance if you plan to arrive earlier!'],
+          ['When do we need to check out?', 'Please leave the apartment by 9:00 AM on the day of departure so we can clean for the next guests.'],
+          ['Are towels and bed linen provided?', 'Yes, of course! We provide fresh bed linen and towels for all our guests.'],
+          ['Can we bring a dog?', 'Yes, we are a dog-friendly accommodation! The fee is 2500 Ft/night. The yard is enclosed for their safety.'],
+          ['Is there a place for BBQ?', 'Yes, there is a built-in BBQ and fire pit area in the garden. We provide the equipment.'],
+          ['How far is the beach?', 'The Balatonederics beach is about 3-4 minutes by car or a 20-25 minute walk.'],
+          ['Is there air conditioning?', 'Yes, the apartments are equipped with AC, so you can relax in the cool air even on the hottest days.']
+        ],
+        labels: {
+          bedroom: 'Bedroom with double bed',
+          living: 'Living corner with TV',
+          kitchen: 'Equipped kitchenette',
+          hall: 'Hall with fridge and microwave',
+          bath: 'Bathroom with shower',
+          house: 'The house from outside',
+          entrance: 'Entrance and Terrace',
+          view: 'Wonderful Balaton panorama',
+          yard: 'Huge green yard with swing',
+          pavilion: 'Covered garden seating with sandbox',
+          bbq: 'Grill area and grape arbor'
+        }
+      }
+    };
+
+    const INSIDE_FILES = [
+      { src: 'images/balhalo.jpg', key: 'bedroom' },
+      { src: 'images/balhalo1.jpg', key: 'living' },
+      { src: 'images/balkonyha.jpg', key: 'kitchen' },
+      { src: 'images/balbejarat.jpg', key: 'hall' },
+      { src: 'images/balfurdo.jpg', key: 'bath' }
+    ];
+
+    const OUTSIDE_FILES = [
+      { src: 'images/haz.webp', key: 'house' },
+      { src: 'images/bejarat.webp', key: 'entrance' },
+      { src: 'images/kilatas.webp', key: 'view' },
+      { src: 'images/udvar.webp', key: 'yard' },
+      { src: 'images/kiulo.webp', key: 'pavilion' },
+      { src: 'images/sutogeto.webp', key: 'bbq' }
+    ];
+
+    const ALL_FILES = [...INSIDE_FILES, ...OUTSIDE_FILES];
+    let currentLang = 'hu';
+    let currentIndex = 0;
+
+    function switchTab(tab, sectionId) {
+      const homeView = document.getElementById('view-home');
+      const faqView = document.getElementById('view-faq');
+      const tabHome = document.getElementById('tab-home');
+      const tabFaq = document.getElementById('tab-faq');
+
+      if (tab === 'faq') {
+        homeView.classList.add('view-hidden');
+        faqView.classList.remove('view-hidden');
+        tabHome.classList.remove('active-tab');
+        tabFaq.classList.add('active-tab');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        faqView.classList.add('view-hidden');
+        homeView.classList.remove('view-hidden');
+        tabFaq.classList.remove('active-tab');
+        tabHome.classList.add('active-tab');
+
+        if (sectionId && sectionId !== 'top') {
+          setTimeout(() => {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 30);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function renderGalleries() {
+      const t = translations[currentLang];
+      document.getElementById('inside-grid').innerHTML = INSIDE_FILES.map((item, idx) => `
+        <div class="photo-card" onclick="openLightbox(${idx})">
+          <img src="${item.src}" alt="${t.labels[item.key]}" loading="lazy" />
+          <div class="photo-label">${t.labels[item.key]}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('outside-grid').innerHTML = OUTSIDE_FILES.map((item, idx) => `
+        <div class="photo-card" onclick="openLightbox(${INSIDE_FILES.length + idx})">
+          <img src="${item.src}" alt="${t.labels[item.key]}" loading="lazy" />
+          <div class="photo-label">${t.labels[item.key]}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaq() {
+      const faqs = translations[currentLang].faqs;
+      document.getElementById('faq-list').innerHTML = faqs.map(([q, a]) => `
+        <details class="faq-item">
+          <summary>${q}</summary>
+          <div class="faq-answer">${a}</div>
+        </details>
+      `).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+
+      const t = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      renderGalleries();
+      renderFaq();
+    }
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function changeImg(dir) {
+      currentIndex = (currentIndex + dir + ALL_FILES.length) % ALL_FILES.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const item = ALL_FILES[currentIndex];
+      const label = translations[currentLang].labels[item.key];
+      document.getElementById('lb-img').src = item.src;
+      document.getElementById('lb-img').alt = label;
+      document.getElementById('lb-caption').textContent = `${label} (${currentIndex + 1} / ${ALL_FILES.length})`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') changeImg(1);
+      if (e.key === 'ArrowLeft') changeImg(-1);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderGalleries();
+    renderFaq();
+  </script>
+</body>
+</html>
